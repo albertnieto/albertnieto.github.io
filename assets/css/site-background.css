@@ -1,0 +1,120 @@
+body {
+  --site-paper: #eff2f6;
+  --site-surface: #fdfdfe;
+  --site-grid: #d9e0e8;
+  --site-rule: #cdd5e0;
+  --site-ink: #182637;
+  --site-link: #234d76;
+
+  color: var(--site-ink);
+  background-color: var(--site-paper);
+  background-image: radial-gradient(circle, var(--site-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+body.dark-mode {
+  --site-paper: #111820;
+  --site-surface: #19232e;
+  --site-grid: #293747;
+  --site-rule: #3c4b5c;
+  --site-ink: #edf2f8;
+  --site-link: #aacdf4;
+
+  color-scheme: dark;
+}
+
+.masthead,
+.page__footer,
+.search-content {
+  color: var(--site-ink);
+  background: var(--site-surface);
+  border-color: var(--site-rule);
+}
+
+.greedy-nav,
+.greedy-nav .hidden-links,
+.author__urls {
+  background: var(--site-surface);
+}
+
+.greedy-nav a,
+.page__footer a,
+.search-content .search-input {
+  color: var(--site-ink);
+}
+
+.masthead__menu {
+  flex: 1;
+  min-width: 0;
+}
+
+.greedy-nav .navicon,
+.greedy-nav .navicon::before,
+.greedy-nav .navicon::after {
+  background-color: var(--site-ink);
+}
+
+#main > .archive,
+.page__inner-wrap {
+  box-sizing: border-box;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: var(--site-surface);
+  border: 1px solid var(--site-rule);
+}
+
+.page__content a:not(.btn),
+.archive a,
+.author__urls a {
+  color: var(--site-link);
+}
+
+#theme-toggle {
+  display: inline-grid;
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  z-index: 20;
+  place-items: center;
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--site-ink);
+  background: var(--site-surface);
+  border: 1px solid var(--site-rule);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#theme-toggle.in-navbar {
+  position: static;
+  margin-inline-start: .75rem;
+}
+
+#theme-toggle svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+}
+
+@media print {
+  body,
+  body.dark-mode {
+    --site-ink: #000;
+    --site-link: #234d76;
+    --site-rule: #aaa;
+
+    color-scheme: light;
+    background: white;
+  }
+
+  #main > .archive,
+  .page__inner-wrap {
+    padding: 0;
+    background: white;
+    border: 0;
+  }
+
+  #theme-toggle {
+    display: none;
+  }
+}

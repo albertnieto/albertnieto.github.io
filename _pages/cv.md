@@ -3,10 +3,6 @@ layout: single
 title: "Curriculum Vitae"
 permalink: /cv/
 author_profile: true
-header:
-  overlay_color: "#000"
-  overlay_filter: "0.5"
-  overlay_image: /assets/images/header-cv.jpg
 ---
 
 <div class="cv-header" style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 2em;">
@@ -92,19 +88,13 @@ Developed software for controlling and measuring laboratory instruments used in 
 | **Data** | BI, SAP BusinessObjects, Data Analysis, SQL |
 
 <style>
-  .cv-header h1 {
-    color: #333;
-    font-size: 2.5em;
-  }
   h2 {
-    border-bottom: 2px solid #333;
+    border-bottom: 1px solid var(--site-rule);
     padding-bottom: 10px;
     margin-top: 1.5em;
-    color: #222;
   }
   h3 {
     margin-bottom: 5px;
-    color: #444;
   }
   .btn--primary {
     background-color: #0047AB !important;
