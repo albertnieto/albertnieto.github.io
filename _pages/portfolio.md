@@ -1,6 +1,8 @@
 ---
 layout: collection
 title: "Portfolio"
+description: "Selected projects by Albert Nieto-Morales in quantum computing, machine learning, applied AI, and software engineering."
+excerpt: "Projects and technical work across quantum computing, machine learning, and software engineering."
 permalink: /portfolio/
 collection: projects
 entries_layout: grid

@@ -1,8 +1,14 @@
 ---
 permalink: /about/
 title: "About"
+description: "Learn about Albert Nieto-Morales, a quantum computing and machine learning engineer and researcher based in Barcelona, Spain."
+excerpt: "Quantum computing and machine learning engineer and researcher working across quantum information, applied AI, and software engineering."
 ---
 
-Tempor velit sint sunt ipsum tempor enim ad qui ullamco. Est dolore anim ad velit duis dolore minim sunt aliquip amet commodo labore. Ut eu pariatur aute ea aute excepteur laborum. Esse ea esse excepteur minim mollit qui cillum excepteur ex dolore magna. Labore deserunt fugiat incididunt incididunt sint ea. Consequat dolore aute laboris quis proident quis non et est consectetur ex eiusmod sit culpa.
+I’m a quantum computing and machine learning engineer and researcher based in Barcelona, Spain. My work connects quantum information, applied artificial intelligence, and software engineering, with a focus on turning research into systems that can be tested in practice.
 
-Cupidatat ea do et in excepteur in. Ad nostrud ut est esse eu duis ea sunt eiusmod. Aliquip tempor veniam sint elit fugiat. Velit incididunt laboris amet incididunt labore dolore irure velit excepteur commodo deserunt laborum. Consectetur eu fugiat veniam veniam Lorem labore magna eiusmod. Ea occaecat reprehenderit pariatur consectetur minim labore ut aliquip.
+I currently work as a Quantum Lead Engineer and Senior AI Engineer at PwC Frontier Labs and as a researcher and MSc thesis supervisor at UNIR. My previous work includes quantum machine learning research at CTIC, quantum software engineering at QuTech, and software engineering at Volkswagen Group Services.
+
+My research interests include quantum machine learning, variational quantum algorithms, quantum optimization, and post-quantum security. I also work on applied AI systems, research assistants, and the software and data infrastructure needed to evaluate new approaches.
+
+Explore my [publications](/publications/), [professional experience](/cv/), and [technical writing](/posts/), or visit my [Google Scholar profile](https://scholar.google.com/citations?user=NteZ-GAAAAAJ&hl=en).

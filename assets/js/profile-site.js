@@ -19,6 +19,40 @@
     setTheme(isDark);
   });
 
+  const publicationFilters = site.querySelector('.publication-filters');
+  if (publicationFilters) {
+    const filterButtons = publicationFilters.querySelectorAll('[data-filter]');
+    const publications = site.querySelectorAll('.publication-item[data-category]');
+    const filterStatus = site.querySelector('.publication-filter-status');
+
+    publicationFilters.addEventListener('click', (event) => {
+      const selectedButton = event.target.closest('[data-filter]');
+      if (!selectedButton) return;
+
+      const selectedFilter = selectedButton.dataset.filter;
+      let visibleCount = 0;
+
+      filterButtons.forEach((button) => {
+        const isSelected = button === selectedButton;
+        button.classList.toggle('is-active', isSelected);
+        button.setAttribute('aria-pressed', String(isSelected));
+      });
+
+      publications.forEach((publication) => {
+        const isVisible = selectedFilter === 'all' || publication.dataset.category === selectedFilter;
+        publication.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      if (filterStatus) {
+        const categoryName = selectedButton.textContent.trim();
+        filterStatus.textContent = selectedFilter === 'all'
+          ? `Showing ${visibleCount} publications`
+          : `Showing ${visibleCount} ${categoryName} ${visibleCount === 1 ? 'publication' : 'publications'}`;
+      }
+    });
+  }
+
   const sections = site.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver((entries) => {

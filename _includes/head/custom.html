@@ -1,6 +1,19 @@
 <link rel="stylesheet" href="{{ '/assets/css/site-background.css' | relative_url }}">
 <script src="{{ '/assets/js/theme-switcher.js' | relative_url }}" defer></script>
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+{% if page.robots %}
+<meta name="robots" content="{{ page.robots | escape }}">
+{% endif %}
+{% assign social_image = page.image.path | default: page.image | default: site.logo %}
+{% assign social_image_alt = page.image.alt | default: site.title %}
+{% assign social_image_url = social_image | absolute_url %}
+<meta property="og:image" content="{{ social_image_url }}">
+<meta property="og:image:width" content="{{ page.image.width | default: 460 }}">
+<meta property="og:image:height" content="{{ page.image.height | default: 460 }}">
+<meta property="og:image:alt" content="{{ social_image_alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ social_image_url }}">
+<meta name="twitter:image:alt" content="{{ social_image_alt | escape }}">
 {% if page.url == '/' %}
-<link rel="stylesheet" href="{{ '/assets/css/profile-site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/profile-site.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
 {% endif %}

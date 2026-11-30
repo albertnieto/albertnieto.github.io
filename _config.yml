@@ -10,11 +10,19 @@
 
 # Site settings
 title: Albert Nieto-Morales
-email: 
-description: "Professional portfolio of Albert Nieto-Morales."
+description: "Quantum computing and machine learning engineer and researcher in Barcelona, Spain. Explore Albert Nieto-Morales's publications, projects, and technical writing."
 url: "https://albertnieto.github.io"
 baseurl: "" # set to empty for project-specific sites, or "/project-name" for project sites
 repository: "albertnieto/albertnieto.github.io"
+locale: "en_GB"
+logo: "/assets/images/profile.png"
+social:
+  name: "Albert Nieto-Morales"
+  links:
+    - "https://scholar.google.com/citations?user=NteZ-GAAAAAJ&hl=en"
+    - "https://github.com/albertnieto"
+    - "https://www.linkedin.com/in/albert-nieto/"
+    - "https://orcid.org/0009-0007-5060-6157"
 twitter_username: 
 github_username: albertnieto
 minimal_mistakes_skin: default
@@ -52,7 +60,7 @@ plugins:
 author:
   name   : "Albert Nieto-Morales"
   avatar : "/assets/images/profile.png"
-  bio    : "Quantum Computing<br>Machine Learning<br>Software Engineering"
+  bio    : "Quantum computing · Machine learning · Software engineering"
   links:
     - label: "ORCID"
       icon: "fab fa-fw fa-orcid"
@@ -82,7 +90,7 @@ defaults:
       layout: single
       author_profile: true
       read_time: true
-      comments: true
+      comments: false
       share: true
       related: true
   # _pages
@@ -92,6 +100,24 @@ defaults:
     values:
       layout: single
       author_profile: true
+  - scope:
+      path: ""
+      type: pages
+    values:
+      image:
+        path: "/assets/images/profile.png"
+        width: 460
+        height: 460
+        alt: "Portrait of Albert Nieto-Morales"
+  - scope:
+      path: ""
+      type: posts
+    values:
+      image:
+        path: "/assets/images/profile.png"
+        width: 460
+        height: 460
+        alt: "Portrait of Albert Nieto-Morales"
 
 category_archive:
   type: liquid

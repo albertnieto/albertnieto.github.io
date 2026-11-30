@@ -1,6 +1,8 @@
 ---
 layout: single
 title: "Curriculum Vitae"
+description: "View Albert Nieto-Morales’s experience in quantum computing, machine learning, artificial intelligence, research, and software engineering."
+excerpt: "Professional experience and education in quantum computing, machine learning, AI, and software engineering."
 permalink: /cv/
 author_profile: true
 ---
@@ -13,49 +15,53 @@ author_profile: true
 
 ## <i class="fas fa-briefcase"></i> Work Experience
 
-### **Quantum Lead Engineer** | **PwC**
-*Jun 2025 – Present (Remote, Prague, Czechia)*  
-Currently leading R&D initiatives within the Innovation Hub to advance quantum and AI technology applications. My work focuses on integrating these cutting-edge technologies to solve complex business challenges through innovative research and technical leadership.
+### **Quantum Lead Engineer & Senior AI Engineer** | [**PwC**](https://www.pwc.com/)
+*Feb 2025 – Present (Remote, Washington, D.C., United States)*
 
-### **Senior AI Engineer** | **PwC**
-*Feb 2025 – Present (Remote, Prague, Czechia)*  
-Driving the design and development of agentic frameworks for internal tools and research assistants. I serve as a technical lead for MLOps projects, maintaining a dual role that bridges the gap between Quantum Information and Artificial Intelligence.
+Leading quantum technology R&amp;D and applied AI initiatives at Frontier Labs, including quantum proofs of concept, research assistants, and agentic frameworks. Moved into the Quantum Lead Engineer role in June 2025 while continuing to lead AI engineering work.
 
-### **Senior Quantum Engineer** | **PwC**
-*Nov 2024 – Jun 2025*  
+### **Senior Quantum Engineer** | [**PwC**](https://www.pwc.com/)
+*Nov 2024 – Jun 2025 (Remote, Washington, D.C., United States)*
+
 Developed advanced solutions in cryptography, communication, machine learning, and optimization within the quantum technologies domain. I leveraged quantum principles to build robust simulations and sensing applications.
 
-### **Researcher (Co-op)** | **UNIR**
-*Jan 2025 – Present (Remote, La Rioja, Spain)*  
+### **Researcher (Co-op)** | [**UNIR**](https://www.unir.net/)
+*Jan 2025 – Present (Remote, Logroño, Spain)*
+
 Conducting research on quantum computing and collaborating with corporate partners to integrate quantum solutions. My efforts are directed toward creating proof-of-concepts (POC) for real-world quantum use cases.
 
-### **MSc Thesis Supervisor** | **UNIR**
-*Feb 2025 – Present (Contract)*  
+### **MSc Thesis Supervisor** | [**UNIR**](https://www.unir.net/)
+*Feb 2025 – Present (Remote, Logroño, Spain)*
+
 Supervising and mentoring MSc students in Quantum Computing, providing guidance on research methodology and technical implementation.
 
-### **Senior Consultant** | **SnapStack**
-*Nov 2024 – Present (Remote, Prague, Czechia)*  
-Providing strategic consultancy as a Quantum and AI Engineer, helping clients navigate the rapidly evolving landscape of emerging technologies.
+### **Research Collaborator (Co-op)** | [**CTIC Technology Centre**](https://www.fundacionctic.org/)
+*Nov 2024 – Jun 2025 (Remote, Gijón, Spain)*
 
-### **Research Collaborator (Co-op)** | **CTIC Technology Centre**
-*Nov 2024 – Jun 2025 (Remote, Gijón, Spain)*  
 Contributed to the ARQA project, an EU-funded initiative focused on quantum computing proof-of-concepts.
 
-### **Quantum Machine Learning Researcher (Internship)** | **CTIC Technology Centre**
-*May 2024 – Nov 2024*  
+### **Quantum Machine Learning Researcher** | [**CTIC Technology Centre – Internship**](https://www.fundacionctic.org/)
+*May 2024 – Nov 2024 (Remote, Gijón, Spain)*
+
 Specialized in Quantum Convolutional Neural Networks and computer vision research. I built POCs for generative AI and optimization for various EU-funded projects.
 
-### **Software Engineer** | **Volkswagen Group Services GmbH**
-*Oct 2019 – Nov 2024 (Hybrid, Barcelona, Spain)*  
+### **Quantum Software Engineer** | [**QuTech – Internship**](https://qutech.nl/)
+*Apr 2024 – May 2024 (On-site, Delft, Netherlands)*
+
+Developed software for controlling and measuring laboratory instruments used in quantum internet research, focusing on photonics and quantum computing interfaces.
+
+### **Software Engineer** | [**Volkswagen Group Services GmbH**](https://www.volkswagen-groupservices.com/)
+*Oct 2019 – Nov 2024 (Hybrid, Barcelona, Spain)*
+
 Developed and maintained critical software and web services for the Volkswagen Group globally. I led user requirements analysis and programming for dealership software, while also managing legacy software migration to the AWS Cloud.
 
-### **Data Analyst** | **Volkswagen Group Services GmbH**
-*May 2018 – Oct 2019 (Barcelona, Spain)*  
+### **Data Analyst** | [**Volkswagen Group Services GmbH**](https://www.volkswagen-groupservices.com/)
+*May 2018 – Oct 2019 (Hybrid, Barcelona, Spain)*
+
 Established BI projects and led a data analysis team to automate reporting and analyze market trends. I provided critical data insights to executive-level leaders to support brand strategy.
 
-### **Quantum Software Engineer (Internship)** | **QuTech**
-*Apr 2024 – May 2024 (Delft, Netherlands)*  
-Developed software for controlling and measuring laboratory instruments used in quantum internet research, focusing on photonics and quantum computing interfaces.
+### **Internship** | [**SEAT**](https://www.seat.com/)
+*Martorell, Spain*
 
 ---
 
