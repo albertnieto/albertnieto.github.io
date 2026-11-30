@@ -40,12 +40,12 @@ Supervising and mentoring MSc students in Quantum Computing, providing guidance 
 
 Contributed to the ARQA project, an EU-funded initiative focused on quantum computing proof-of-concepts.
 
-### **Quantum Machine Learning Researcher** | [**CTIC Technology Centre – Internship**](https://www.fundacionctic.org/)
+### **Quantum Machine Learning Researcher** | [**CTIC Technology Centre – MSc Internship**](https://www.fundacionctic.org/)
 *May 2024 – Nov 2024 (Remote, Gijón, Spain)*
 
 Specialized in Quantum Convolutional Neural Networks and computer vision research. I built POCs for generative AI and optimization for various EU-funded projects.
 
-### **Quantum Software Engineer** | [**QuTech – Internship**](https://qutech.nl/)
+### **Quantum Software Engineer** | [**QuTech – MSc Internship**](https://qutech.nl/)
 *Apr 2024 – May 2024 (On-site, Delft, Netherlands)*
 
 Developed software for controlling and measuring laboratory instruments used in quantum internet research, focusing on photonics and quantum computing interfaces.
@@ -60,8 +60,10 @@ Developed and maintained critical software and web services for the Volkswagen G
 
 Established BI projects and led a data analysis team to automate reporting and analyze market trends. I provided critical data insights to executive-level leaders to support brand strategy.
 
-### **Internship** | [**SEAT**](https://www.seat.com/)
-*Martorell, Spain*
+### **Data Analyst** | [**SEAT, S.A. – BEng Internship**](https://www.seat.com/)
+*Sep 2017 – May 2018 · 9 months (On-site, Martorell, Catalonia, Spain)*
+
+Introduced BI solutions for product marketing and automated actionable reporting for regular business reviews, providing data support for business planning.
 
 ---
 

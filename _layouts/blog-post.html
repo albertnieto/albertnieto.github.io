@@ -1,0 +1,16 @@
+---
+layout: single
+---
+<main class="profile-site profile-blog profile-blog-article">
+  {% include profile-nav.html %}
+  <header class="blog-header">
+    <p class="eyebrow">BLOG / {{ page.date | date: '%Y' }}</p>
+    <h1 class="blog-title">{{ page.title | escape }}</h1>
+    <p class="blog-meta">{{ page.date | date: '%B %-d, %Y' }}{% if page.read_time %} · {{ page.content | number_of_words | divided_by: 200 | at_least: 1 }} min read{% endif %}</p>
+  </header>
+  <article class="blog-article-body">
+    {{ content }}
+  </article>
+  {% include profile-footer.html %}
+</main>
+<script src="{{ '/assets/js/profile-site.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>

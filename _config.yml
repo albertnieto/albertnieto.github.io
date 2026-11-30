@@ -10,7 +10,7 @@
 
 # Site settings
 title: Albert Nieto-Morales
-description: "Quantum computing and machine learning engineer and researcher in Barcelona, Spain. Explore Albert Nieto-Morales's publications, projects, and technical writing."
+description: "Albert Nieto-Morales, also known as Albert Nieto, is a quantum computing and AI engineer in Barcelona, Spain. Explore his research, publications, and technical writing."
 url: "https://albertnieto.github.io"
 baseurl: "" # set to empty for project-specific sites, or "/project-name" for project sites
 repository: "albertnieto/albertnieto.github.io"
@@ -41,6 +41,13 @@ timezone: # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 include:
   - _pages
+
+exclude:
+  - AGENTS.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
 
 collections:
   projects:
@@ -87,7 +94,7 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
+      layout: blog-post
       author_profile: true
       read_time: true
       comments: false

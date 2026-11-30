@@ -19,6 +19,52 @@
     setTheme(isDark);
   });
 
+  const sectionLinks = [...site.querySelectorAll('[data-section-target]')];
+  const navigationSections = sectionLinks
+    .map((link) => document.getElementById(link.dataset.sectionTarget))
+    .filter(Boolean);
+
+  function updateActiveNavigation() {
+    if (window.location.pathname !== '/') return;
+
+    const nav = site.querySelector('.profile-nav');
+    const readingLine = window.scrollY + nav.offsetHeight + Math.min(window.innerHeight * 0.22, 180);
+    let activeSection = null;
+
+    if (window.scrollY > 120 && navigationSections.length) {
+      activeSection = navigationSections.find((section) => {
+        const top = section.getBoundingClientRect().top + window.scrollY;
+        const bottom = top + section.offsetHeight;
+        return top <= readingLine && bottom > readingLine;
+      });
+
+      if (!activeSection) {
+        activeSection = [...navigationSections].reverse().find((section) =>
+          section.getBoundingClientRect().top + window.scrollY <= readingLine
+        ) || null;
+      }
+    }
+
+    sectionLinks.forEach((link) => {
+      const isActive = activeSection && link.dataset.sectionTarget === activeSection.id;
+      link.classList.toggle('is-active', Boolean(isActive));
+      if (isActive) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  let navigationFrame = null;
+  const queueNavigationUpdate = () => {
+    if (navigationFrame !== null) return;
+    navigationFrame = window.requestAnimationFrame(() => {
+      navigationFrame = null;
+      updateActiveNavigation();
+    });
+  };
+  window.addEventListener('scroll', queueNavigationUpdate, { passive: true });
+  window.addEventListener('resize', queueNavigationUpdate);
+  updateActiveNavigation();
+
   const publicationFilters = site.querySelector('.publication-filters');
   if (publicationFilters) {
     const filterButtons = publicationFilters.querySelectorAll('[data-filter]');
@@ -69,34 +115,36 @@
   }
 
   const dialog = document.querySelector('.paper-dialog');
-  const frame = dialog.querySelector('.paper-dialog__frame');
-  const closeButton = dialog.querySelector('.paper-dialog__close');
+  if (dialog) {
+    const frame = dialog.querySelector('.paper-dialog__frame');
+    const closeButton = dialog.querySelector('.paper-dialog__close');
 
-  site.querySelectorAll('.paper-open').forEach((button) => {
-    button.addEventListener('click', () => {
-      const url = button.dataset.paper;
-      dialog.querySelector('.paper-dialog__title').textContent = button.dataset.title;
-      dialog.querySelector('.paper-dialog__external').href = url;
-      frame.replaceChildren();
-      if (/arxiv\.org\/pdf\//.test(url)) {
-        const iframe = document.createElement('iframe');
-        iframe.src = url;
-        iframe.title = button.dataset.title;
-        iframe.loading = 'lazy';
-        frame.append(iframe);
-      } else {
-        const note = document.createElement('p');
-        note.className = 'paper-dialog__note';
-        note.textContent = 'The publisher hosts this paper. Open the source to read the full text.';
-        frame.append(note);
-      }
-      dialog.showModal();
+    site.querySelectorAll('.paper-open').forEach((button) => {
+      button.addEventListener('click', () => {
+        const url = button.dataset.paper;
+        dialog.querySelector('.paper-dialog__title').textContent = button.dataset.title;
+        dialog.querySelector('.paper-dialog__external').href = url;
+        frame.replaceChildren();
+        if (/arxiv\.org\/pdf\//.test(url)) {
+          const iframe = document.createElement('iframe');
+          iframe.src = url;
+          iframe.title = button.dataset.title;
+          iframe.loading = 'lazy';
+          frame.append(iframe);
+        } else {
+          const note = document.createElement('p');
+          note.className = 'paper-dialog__note';
+          note.textContent = 'The publisher hosts this paper. Open the source to read the full text.';
+          frame.append(note);
+        }
+        dialog.showModal();
+      });
     });
-  });
 
-  closeButton.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener('close', () => frame.replaceChildren());
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => frame.replaceChildren());
+  }
 })();

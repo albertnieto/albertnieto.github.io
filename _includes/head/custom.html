@@ -14,6 +14,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ social_image_url }}">
 <meta name="twitter:image:alt" content="{{ social_image_alt | escape }}">
-{% if page.url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ '/' | absolute_url }}#person",
+  "name": "Albert Nieto-Morales",
+  "alternateName": ["Albert Nieto", "Albert Nieto Morales"],
+  "url": "{{ '/' | absolute_url }}",
+  "jobTitle": ["Quantum Lead Engineer", "Senior AI Engineer"],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Barcelona",
+    "addressCountry": "ES"
+  },
+  "knowsAbout": ["Quantum Computing", "Quantum Machine Learning", "Artificial Intelligence", "Post-Quantum Security", "Software Engineering"],
+  "sameAs": [
+    "https://scholar.google.com/citations?user=NteZ-GAAAAAJ&hl=en",
+    "https://orcid.org/0009-0007-5060-6157",
+    "https://github.com/albertnieto",
+    "https://www.linkedin.com/in/albert-nieto/"
+  ]
+}
+</script>
+{% if page.url == '/' or page.url contains '/posts/' or page.layout == 'blog-post' %}
 <link rel="stylesheet" href="{{ '/assets/css/profile-site.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
 {% endif %}
