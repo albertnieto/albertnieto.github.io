@@ -29,21 +29,23 @@
 
     const nav = site.querySelector('.profile-nav');
     const readingLine = window.scrollY + nav.offsetHeight + Math.min(window.innerHeight * 0.22, 180);
-    let activeSection = null;
+    let activeSection = navigationSections.find((section) => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      const bottom = top + section.offsetHeight;
+      return top <= readingLine && bottom > readingLine;
+    });
 
-    if (window.scrollY > 120 && navigationSections.length) {
-      activeSection = navigationSections.find((section) => {
-        const top = section.getBoundingClientRect().top + window.scrollY;
-        const bottom = top + section.offsetHeight;
-        return top <= readingLine && bottom > readingLine;
-      });
-
-      if (!activeSection) {
-        activeSection = [...navigationSections].reverse().find((section) =>
-          section.getBoundingClientRect().top + window.scrollY <= readingLine
-        ) || null;
-      }
+    if (!activeSection) {
+      activeSection = [...navigationSections].reverse().find((section) =>
+        section.getBoundingClientRect().top + window.scrollY <= readingLine
+      ) || null;
     }
+
+    const activeIndex = navigationSections.indexOf(activeSection);
+    navigationSections.forEach((section, index) => {
+      section.classList.toggle('is-current', section === activeSection);
+      section.classList.toggle('is-past', activeIndex > index);
+    });
 
     sectionLinks.forEach((link) => {
       const isActive = activeSection && link.dataset.sectionTarget === activeSection.id;

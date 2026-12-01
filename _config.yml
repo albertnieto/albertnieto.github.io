@@ -10,7 +10,7 @@
 
 # Site settings
 title: Albert Nieto-Morales
-description: "Albert Nieto-Morales, also known as Albert Nieto, is a quantum computing and AI engineer in Barcelona, Spain. Explore his research, publications, and technical writing."
+description: "Albert Nieto-Morales (Albert Nieto) is a computer scientist and engineer working in quantum computing, machine learning, and artificial intelligence in Barcelona, Spain. Explore his research, publications, and writing."
 url: "https://albertnieto.github.io"
 baseurl: "" # set to empty for project-specific sites, or "/project-name" for project sites
 repository: "albertnieto/albertnieto.github.io"
