@@ -250,3 +250,4 @@ body.dark-mode{
 .cover-art .cover-caption{z-index:1}
 body.dark-mode{--paper:#000}
 body.dark-mode,body.dark-mode:has(.profile-site){background:#000!important}
+.cover-art{cursor:crosshair}
