@@ -17,6 +17,7 @@
     uniform vec2 resolution;
     uniform float time;
     uniform float motion;
+    uniform float lightMode;
 
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float noise(vec2 p) {
@@ -32,16 +33,16 @@
       field += (noise(q * 3.2 + t * 0.025) - 0.5) * 1.3;
       float a = smoothstep(-0.2, 1.55, field);
       float b = smoothstep(-1.0, 0.9, sin(q.x * 3.1 - q.y * 4.5 + t * 0.11) + warp.x * 1.8);
-      vec3 ink = vec3(0.018, 0.035, 0.059);
-      vec3 glacier = vec3(0.20, 0.39, 0.57);
-      vec3 teal = vec3(0.10, 0.33, 0.35);
-      vec3 ember = vec3(0.67, 0.25, 0.13);
+      vec3 ink = mix(vec3(0.93, 0.95, 0.98), vec3(0.018, 0.035, 0.059), 1.0 - lightMode);
+      vec3 glacier = mix(vec3(0.48, 0.68, 0.88), vec3(0.20, 0.39, 0.57), 1.0 - lightMode);
+      vec3 teal = mix(vec3(0.72, 0.82, 0.91), vec3(0.10, 0.33, 0.35), 1.0 - lightMode);
+      vec3 ember = mix(vec3(0.84, 0.89, 0.94), vec3(0.67, 0.25, 0.13), 1.0 - lightMode);
       vec3 color = mix(ink, glacier, smoothstep(0.14, 0.92, a) * 0.88);
       color = mix(color, teal, smoothstep(0.45, 0.96, b) * smoothstep(0.0, 0.8, 1.0 - a) * 0.74);
       float warm = smoothstep(0.65, 1.0, noise(q * 1.7 + vec2(4.0, -2.0)) + sin(q.y * 4.0 + t * 0.08) * 0.16);
       color = mix(color, ember, warm * 0.52);
       float contour = 1.0 - smoothstep(0.015, 0.04, abs(fract((field + 2.0) * 1.35) - 0.5));
-      color += vec3(0.44, 0.65, 0.79) * contour * 0.075;
+      color += mix(vec3(0.18, 0.34, 0.52), vec3(0.44, 0.65, 0.79), 1.0 - lightMode) * contour * 0.075;
       float grain = hash(gl_FragCoord.xy + fract(time * 17.0)) - 0.5;
       color += grain * 0.045;
       gl_FragColor = vec4(color, 1.0);
@@ -71,6 +72,7 @@
   const resolution = gl.getUniformLocation(program, 'resolution');
   const time = gl.getUniformLocation(program, 'time');
   const motion = gl.getUniformLocation(program, 'motion');
+  const lightMode = gl.getUniformLocation(program, 'lightMode');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = true;
   let started = performance.now();
@@ -84,10 +86,12 @@
     gl.uniform2f(resolution, width, height);
     gl.uniform1f(time, (now - started) / 1000);
     gl.uniform1f(motion, reduceMotion.matches ? 0.0 : 1.0);
+    gl.uniform1f(lightMode, document.body.classList.contains('dark-mode') ? 0.0 : 1.0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (!reduceMotion.matches) requestAnimationFrame(draw);
   };
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) requestAnimationFrame(draw); }).observe(mount);
+  new MutationObserver(() => requestAnimationFrame(draw)).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', () => { if (!reduceMotion.matches) requestAnimationFrame(draw); else requestAnimationFrame(draw); });
   requestAnimationFrame(draw);
 })();

@@ -473,7 +473,7 @@ body:has(.profile-site)::before{
 /* Monochrome reading surfaces with the existing blue banner left intact. */
 :root{
   --ink:#111;
-  --paper:#f3f3f3;
+  --paper:#fff;
   --card:#fff;
   --muted:#666;
   --line:#d2d2d2;
@@ -577,7 +577,6 @@ body:has(.profile-site)::before{
 .publication-filter[data-filter="business"].is-active{
   background:var(--ink)!important;border-color:var(--ink);color:var(--paper)!important;
 }
-.experience-mark img{filter:grayscale(1)}
 .blog-title span{color:inherit}
 .blog-title::before{-webkit-text-stroke-color:#7776}
 .patent-section strong,.education-list b,.publication-type,.closing-note em{color:var(--muted)}
@@ -586,6 +585,7 @@ body:has(.profile-site)::before{
 @media(max-width:700px){
   .profile-nav{height:auto;min-height:84px;gap:6px;padding:8px 0}
   .profile-nav__links{gap:14px}
+  .profile-nav__links>.profile-nav__blog{display:inline-block!important}
   .profile-nav__group{gap:12px}
   .profile-nav__group a,.profile-nav__blog{font-size:9px;letter-spacing:.025em}
   .wordmark{font-size:12px}
@@ -596,3 +596,72 @@ body:has(.profile-site)::before{
   .section-heading h2,.patent-section h2{font-size:24px}
   .patent-section{padding:18px 15px;gap:12px}
 }
+
+/* A slow drift gives the monochrome field life without competing with reading. */
+body:has(.profile-site)::before{
+  inset:-8%;
+  transform-origin:center;
+  will-change:transform;
+  animation:monochrome-field-drift 36s ease-in-out infinite alternate;
+}
+@keyframes monochrome-field-drift{
+  from{transform:translate3d(-3%,1%,0) scale(1.04)}
+  to{transform:translate3d(3%,-1%,0) scale(1.12)}
+}
+.experience-item{grid-template-columns:112px 50px minmax(0,1fr) 190px}
+.education-list article{grid-template-columns:108px 50px minmax(0,1fr)}
+.experience-mark{
+  width:44px;height:44px;
+  border:1px solid color-mix(in srgb,var(--line) 86%,transparent);
+  background:#fff;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--line) 18%,transparent),inset 0 1px #ffffff18;
+}
+.experience-mark img{width:29px;height:29px;border-radius:50%}
+body.dark-mode .experience-date,
+body.dark-mode .education-year,
+body.dark-mode .publication-year,
+body.dark-mode .experience-place{color:#f5f5f5;font-weight:600}
+body:not(.dark-mode) .experience-date,
+body:not(.dark-mode) .education-year,
+body:not(.dark-mode) .publication-year,
+body:not(.dark-mode) .experience-place{color:#151515;font-weight:600}
+@media(max-width:900px){
+  .experience-item{grid-template-columns:112px 50px minmax(0,1fr) 170px}
+}
+@media(max-width:700px){
+  .experience-item{grid-template-columns:40px minmax(0,1fr)}
+  .experience-mark,.education-list .experience-mark{width:38px;height:38px}
+  .experience-mark img{width:25px;height:25px}
+  .education-list article{grid-template-columns:40px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.profile-site)::before{animation:none;transform:none;will-change:auto}
+}
+.patent-section strong{
+  font:800 clamp(32px,4.2vw,46px)/.9 var(--display-font);
+  letter-spacing:-.085em;
+  font-variant-numeric:tabular-nums;
+}
+.profile-footer{
+  font:600 10px/1.5 var(--display-font);
+  letter-spacing:.075em;
+}
+.profile-footer a{font:600 10px/1.5 var(--display-font);letter-spacing:.075em}
+@media(max-width:700px){.patent-section strong{font-size:30px}}
+
+/* Light mode stays white and turns the page field into soft silver ripples. */
+body:not(.dark-mode):has(.profile-site){background:#fff!important;color:#111!important}
+body:not(.dark-mode):has(.profile-site)::before{
+  opacity:.7;
+  background:
+    radial-gradient(ellipse 58% 27% at 16% 26%,#11111112 0 34%,#11111108 45%,transparent 76%),
+    radial-gradient(ellipse 46% 22% at 84% 47%,#11111110 0 32%,#11111107 44%,transparent 78%),
+    radial-gradient(ellipse 54% 26% at 33% 79%,#1111110c 0 35%,#11111106 48%,transparent 78%),
+    repeating-linear-gradient(166deg,transparent 0 49px,#11111108 50px,#11111108 51px,transparent 52px 102px),
+    linear-gradient(#fff,#fff);
+}
+body:not(.dark-mode) .profile-card{background:#fff!important}
+body:not(.dark-mode) .profile-section,
+body:not(.dark-mode) .patent-section{background:color-mix(in srgb,#fff 76%,transparent)}
+body:not(.dark-mode) .section-heading{background:color-mix(in srgb,#fff 92%,transparent)}
+body:not(.dark-mode) .cover-caption{color:#172a40;text-shadow:0 1px 5px #fff9}
