@@ -56,6 +56,7 @@
 
 ## Local workflow
 
+- GitHub Pages publishes this site from `master`. Keep `master` updated with every website change that should go live; do not leave deployable changes only on `main`.
 - The local Jekyll preview runs at `http://127.0.0.1:4000/` when requested. A change to `_config.yml` requires restarting the server.
 - With the repository's configured Ruby 2.6/Bundler 2.4 environment, set `GEM_HOME`, `GEM_PATH`, `PATH`, `LANG=en_US.UTF-8`, and `LC_ALL=en_US.UTF-8` before invoking `bundle _2.4.22_ exec jekyll`.
 - Run `git diff --check` before handing off changes. Do not commit or push unless Albert explicitly asks.
