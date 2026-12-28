@@ -1,4 +1,12 @@
 <nav class="profile-nav" aria-label="Profile sections">
+  <svg class="profile-nav__filters" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="black-hole-glass-lens" x="-8%" y="-18%" width="116%" height="136%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.035" numOctaves="2" seed="12" result="lens-field" />
+        <feDisplacementMap in="SourceGraphic" in2="lens-field" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
   <a class="wordmark" href="{{ '/' | relative_url }}">Albert Nieto-Morales</a>
   <div class="profile-nav__links">
     <div class="profile-nav__group" role="group" aria-label="Profile sections">
