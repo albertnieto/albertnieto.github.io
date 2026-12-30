@@ -64,7 +64,7 @@
 .profile-blog-article .blog-header{padding-bottom:32px}
 .profile-blog-article .blog-title{font-size:clamp(36px,6vw,62px);line-height:1.08}
 .profile-blog-article .blog-meta{margin:17px 0 0}
-.blog-article-body{max-width:760px;padding:38px 0 82px;color:var(--ink);font-size:16px;line-height:1.85}
+.blog-article-body{max-width:760px;padding:38px 0 82px;color:var(--ink);font:16px/1.85 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .blog-article-body h2,.blog-article-body h3,.blog-article-body h4{margin:1.8em 0 .65em;color:var(--ink);letter-spacing:-.035em}
 .blog-article-body h2{font-size:clamp(26px,4vw,36px)}
 .blog-article-body h3{font-size:23px}
@@ -665,3 +665,8 @@ body:not(.dark-mode) .profile-section,
 body:not(.dark-mode) .patent-section{background:color-mix(in srgb,#fff 76%,transparent)}
 body:not(.dark-mode) .section-heading{background:color-mix(in srgb,#fff 92%,transparent)}
 body:not(.dark-mode) .cover-caption{color:#172a40;text-shadow:0 1px 5px #fff9}
+.soroll-embed{margin:34px 0 16px}
+.soroll-embed iframe{display:block;width:100%;height:min(68vh,620px);min-height:450px;border:0;border-radius:12px;background:#02050a}
+.soroll-embed figcaption{margin:9px 2px 0;color:var(--muted);font-size:12px;line-height:1.6}
+.soroll-embed figcaption strong{color:var(--ink);font-weight:600}
+@media(max-width:700px){.soroll-embed iframe{height:64vh;min-height:390px}}
